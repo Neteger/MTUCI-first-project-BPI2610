@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Поиск{% endblock %}
+{% block body %}
+<h1>Поиск</h1>
+<form method="get" action="/search">
+  <label>Предмет, преподаватель или аудитория
+    <input name="q" value="{{ q }}" maxlength="100" placeholder="физика или Н-226">
+  </label>
+  <button type="submit">Найти</button>
+</form>
+{% if q|length < 2 %}
+<p class="quiet">Нужно хотя бы две буквы. Ищется только группа БПИ2610.</p>
+{% elif not lessons %}
+<p class="quiet">Ничего не нашлось.</p>
+{% else %}
+<p class="quiet">{{ total }} {{ "пара" if total == 1 else "пар" }}</p>
+<ul class="lessons">
+  {% for lesson in lessons %}
+  <li>
+    <a href="/lessons/{{ lesson.id }}">
+      <span class="when">{{ lesson.lesson_date.strftime("%d.%m") }} {{ lesson.start_time.strftime("%H:%M") }}</span>
+      <span class="subject">{{ lesson.subject }}</span>
+    </a>
+    <p>{{ lesson.kind }}{% if lesson.rooms %}, {{ lesson.rooms }}{% endif %}{% if lesson.teachers %}, {{ lesson.teachers }}{% endif %}</p>
+  </li>
+  {% endfor %}
+</ul>
+<p class="switch">
+  {% if offset > 0 %}<a href="/search?q={{ q|urlencode }}&offset={{ prev_offset }}">Назад</a>{% else %}<span></span>{% endif %}
+  {% if next_offset < total %}<a href="/search?q={{ q|urlencode }}&offset={{ next_offset }}">Дальше</a>{% endif %}
+</p>
+{% endif %}
+{% endblock %}

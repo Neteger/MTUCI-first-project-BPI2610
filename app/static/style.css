@@ -1,0 +1,118 @@
+:root {
+  --ink: #1d1a16;
+  --paper: #f3efe6;
+  --card: #fffdf8;
+  --line: #ddd4c4;
+  --accent: #1e4d78;
+  --mark: #8d3d12;
+  --quiet: #6d655b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  line-height: 1.45;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+nav {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+nav a, .switch a { color: var(--accent); }
+
+main {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.2rem 0 3rem;
+}
+
+h1, h2 { font-weight: 650; line-height: 1.2; }
+h1 { font-size: 1.7rem; margin: 0 0 0.6rem; }
+h2 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+
+a { color: var(--accent); }
+.quiet { color: var(--quiet); }
+.error { color: var(--mark); }
+
+.switch {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.day {
+  margin-top: 1.3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.lessons, .history, section ul { list-style: none; padding: 0; margin: 0; }
+.lessons li, section li { margin: 0.7rem 0; }
+.lessons a { text-decoration: none; color: inherit; }
+.when { display: inline-block; min-width: 7.2rem; font-variant-numeric: tabular-nums; }
+.subject { font-weight: 650; }
+
+.marks span {
+  display: inline-block;
+  margin-right: 0.4rem;
+  color: var(--mark);
+  font-size: 0.85rem;
+}
+
+section { margin-top: 1.4rem; }
+
+pre.message {
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font: inherit;
+}
+
+form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+label { display: grid; gap: 0.25rem; width: 100%; }
+input, textarea, button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0.4rem 0.55rem;
+}
+textarea, input[name="body"] { width: 100%; }
+button { cursor: pointer; }
+button:hover, a:hover { color: var(--mark); }
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .compare { grid-template-columns: 1fr; }
+  header { align-items: flex-start; }
+}

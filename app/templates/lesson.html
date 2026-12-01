@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.subject }}{% endblock %}
+{% block body %}
+<p class="quiet"><a href="/">К неделе</a></p>
+<h1>{{ lesson.subject }}</h1>
+<p class="when">{{ lesson.lesson_date.strftime("%d.%m") }}, {{ lesson.weekday }} · {{ lesson.start_time.strftime("%H:%M") }}–{{ lesson.end_time.strftime("%H:%M") }}</p>
+<p>{{ lesson.kind }}{% if lesson.rooms %}, {{ lesson.rooms }}{% endif %}</p>
+{% if lesson.teachers %}<p>{{ lesson.teachers }}</p>{% endif %}
+{% if not lesson.active %}<p class="marks"><span>пары больше нет в расписании</span></p>{% endif %}
+
+<section>
+  <h2>Как напишет бот</h2>
+  <pre class="message">{{ preview }}</pre>
+  {% if revisions %}
+  <p><a href="/revisions/{{ revisions[0].id }}">Последняя правка</a></p>
+  {% endif %}
+</section>
+
+{% if user %}
+<section>
+  <h2>Моя заметка</h2>
+  <form method="post" action="/lessons/{{ lesson.id }}/note">
+    <textarea name="body" maxlength="2000" rows="3">{{ note.body if note else "" }}</textarea>
+    <button type="submit">Сохранить</button>
+  </form>
+  {% if note %}
+  <form method="post" action="/notes/{{ note.id }}/delete"><button type="submit">Удалить</button></form>
+  {% endif %}
+</section>
+<section>
+  <h2>Срок до этой пары</h2>
+  <ul>
+    {% for item in deadline_rows %}
+    <li>
+      {{ item.body }}
+      <form method="post" action="/deadlines/{{ item.id }}/delete"><button type="submit">Удалить</button></form>
+    </li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="/lessons/{{ lesson.id }}/deadline">
+    <input name="body" maxlength="500" placeholder="сдать лабораторную" required>
+    <button type="submit">Добавить</button>
+  </form>
+</section>
+<section>
+  <h2>Иду или нет</h2>
+  {% if card and card.skipped %}
+  <p>Эту пару не пришлю утром и за 20 минут. Изменения расписания всё равно придут.</p>
+  <form method="post" action="/lessons/{{ lesson.id }}/unskip"><button type="submit">Всё-таки иду</button></form>
+  {% else %}
+  <form method="post" action="/lessons/{{ lesson.id }}/skip"><button type="submit">Не иду</button></form>
+  {% endif %}
+</section>
+{% else %}
+<p class="quiet"><a href="/login">Войдите</a>, чтобы оставить заметку, срок или пометку «не иду».</p>
+{% endif %}
+
+<section>
+  <h2>Что менялось</h2>
+  {% if not revisions %}
+  <p class="quiet">Правок пока нет.</p>
+  {% else %}
+  <ul class="history">
+    {% for revision in revisions %}
+    <li><a href="/revisions/{{ revision.id }}">{{ revision.changed_at | msk }} · {{ KIND_TITLE.get(revision.change_kind, revision.change_kind) }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endblock %}

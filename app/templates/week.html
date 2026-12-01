@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Неделя{% endblock %}
+{% block body %}
+<p class="switch">
+  <a href="/?day={{ prev_day }}">Предыдущая</a>
+  <span>{{ monday.strftime("%d.%m") }}–{{ sunday.strftime("%d.%m") }}</span>
+  <a href="/?day={{ next_day }}">Следующая</a>
+</p>
+<p class="quiet"><a href="/calendar.ics?day={{ monday }}">Календарь этой недели</a></p>
+{% for day in days %}
+<section class="day">
+  <h2>{{ day.label }}</h2>
+  {% if not day.lessons %}
+  <p class="quiet">Пар нет.</p>
+  {% else %}
+  <ul class="lessons">
+    {% for lesson in day.lessons %}
+    <li>
+      <a href="/lessons/{{ lesson.id }}">
+        <span class="when">{{ lesson.start_time.strftime("%H:%M") }}–{{ lesson.end_time.strftime("%H:%M") }}</span>
+        <span class="subject">{{ lesson.subject }}</span>
+      </a>
+      <p>{{ lesson.kind }}{% if lesson.rooms %}, {{ lesson.rooms }}{% endif %}</p>
+      {% if lesson.note or lesson.deadlines or lesson.skipped %}
+      <p class="marks">
+        {% if lesson.skipped %}<span>не иду</span>{% endif %}
+        {% for text in lesson.deadlines %}<span>срок: {{ text }}</span>{% endfor %}
+        {% if lesson.note %}<span>заметка: {{ lesson.note }}</span>{% endif %}
+      </p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% for note in day.notes %}
+  <p class="quiet">{{ note }}</p>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

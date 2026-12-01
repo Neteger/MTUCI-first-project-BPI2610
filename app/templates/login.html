@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block body %}
+<h1>Вход</h1>
+<p>Код присылает бот кнопкой «Войти на сайт». Он действует десять минут и один раз.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/login/code">
+  <label>Код из бота <input name="code" inputmode="numeric" minlength="6" maxlength="6" required></label>
+  <button type="submit">Войти по коду</button>
+</form>
+<h2>Или пин</h2>
+<p>Номер чата Telegram и пин. Если пина ещё не было, этот вход его задаст.</p>
+<form method="post" action="/login">
+  <label>Номер чата <input name="telegram_chat_id" inputmode="numeric" required></label>
+  <label>Имя <input name="display_name" maxlength="120"></label>
+  <label>Пин <input name="pin" type="password" minlength="4" maxlength="32" required></label>
+  <button type="submit">Войти</button>
+</form>
+{% endblock %}

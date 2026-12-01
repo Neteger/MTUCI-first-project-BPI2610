@@ -1,0 +1,52 @@
+name: CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: schedule
+          POSTGRES_PASSWORD: schedule
+          POSTGRES_DB: schedule_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U schedule -d schedule_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://schedule:schedule@localhost:5432/schedule_test
+      SECRET_KEY: ci-secret
+      BOT_API_KEY: ci-bot-key
+      PUBLIC_BASE_URL: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Установить зависимости
+        run: pip install -r requirements.txt
+      - name: Проверить, что схема встаёт на пустую базу
+        run: alembic upgrade head
+      - name: Собрать архив
+        run: |
+          zip -r schedule-api.zip . \
+            -x '*.git*' '*/__pycache__/*' '.venv/*' 'venv/*' '.env' '*.pyc' \
+            '.pytest_cache/*' '.ruff_cache/*' '*.db'
+      - name: Опубликовать релиз
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v0.1.${GITHUB_RUN_NUMBER}" schedule-api.zip \
+            --title "Сборка ${GITHUB_RUN_NUMBER}" \
+            --notes "Архив сайта. Запуск scripts/run.sh сначала применяет миграции (alembic upgrade head), затем поднимает сервер. DATABASE_URL, SECRET_KEY и BOT_API_KEY задаются в окружении хоста, не в репозитории."

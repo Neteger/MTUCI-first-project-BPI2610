@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Правка{% endblock %}
+{% block body %}
+<p class="quiet"><a href="/lessons/{{ lesson.id }}">К паре</a></p>
+<h1>{{ title }}</h1>
+<p>{{ revision.date_label }} {{ revision.start_time }} {{ revision.subject }}</p>
+<p class="quiet">{{ revision.changed_at | msk }}</p>
+{% if revision.change_kind == "updated" or revision.change_kind == "restored" %}
+<div class="compare">
+  <section>
+    <h2>Было</h2>
+    <p>{{ revision.previous_subject }}</p>
+    <p>{{ revision.previous_start_time }}–{{ revision.previous_end_time }}</p>
+    <p>{{ revision.previous_kind }}{% if revision.previous_rooms %}, {{ revision.previous_rooms }}{% endif %}</p>
+    {% if revision.previous_teachers %}<p>{{ revision.previous_teachers }}</p>{% endif %}
+  </section>
+  <section>
+    <h2>Стало</h2>
+    <p>{{ revision.subject }}</p>
+    <p>{{ revision.start_time }}–{{ revision.end_time }}</p>
+    <p>{{ revision.kind }}{% if revision.rooms %}, {{ revision.rooms }}{% endif %}</p>
+    {% if revision.teachers %}<p>{{ revision.teachers }}</p>{% endif %}
+  </section>
+</div>
+{% else %}
+<section>
+  <p>{{ revision.subject }}</p>
+  <p>{{ revision.start_time }}–{{ revision.end_time }}</p>
+  <p>{{ revision.kind }}{% if revision.rooms %}, {{ revision.rooms }}{% endif %}</p>
+  {% if revision.teachers %}<p>{{ revision.teachers }}</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Расписание{% endblock %} · БПИ2610</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">БПИ2610</a>
+    <nav>
+      <a href="/">Неделя</a>
+      <a href="/search">Поиск</a>
+      <a href="/me">Мои пометки</a>
+      {% if user %}
+      <form method="post" action="/logout"><button type="submit">Выйти</button></form>
+      {% else %}
+      <a href="/login">Войти</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>

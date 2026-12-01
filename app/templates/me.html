@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Мои пометки{% endblock %}
+{% block body %}
+<h1>{{ user.display_name or "Мои пометки" }}</h1>
+<section>
+  <h2>Сроки</h2>
+  {% if not deadlines %}
+  <p class="quiet">Сроков нет.</p>
+  {% else %}
+  <ul>
+    {% for item in deadlines %}
+    <li><a href="/lessons/{{ item.lesson_id }}">{{ item.lesson_date.strftime("%d.%m") }} {{ item.start_time }} {{ item.subject }}</a> — {{ item.body }}</li>
+    {% endfor %}
+  </ul>
+  {% if deadlines_total > deadlines|length %}<p class="quiet">Показаны первые {{ deadlines|length }} из {{ deadlines_total }}. Остальные есть в API.</p>{% endif %}
+  {% endif %}
+</section>
+<section>
+  <h2>Заметки</h2>
+  {% if not notes %}
+  <p class="quiet">Заметок нет.</p>
+  {% else %}
+  <ul>
+    {% for item in notes %}
+    <li><a href="/lessons/{{ item.lesson_id }}">{{ item.lesson_date.strftime("%d.%m") }} {{ item.start_time }} {{ item.subject }}</a> — {{ item.body }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+<section>
+  <h2>Не иду</h2>
+  {% if not skips %}
+  <p class="quiet">Таких пар нет.</p>
+  {% else %}
+  <ul>
+    {% for item in skips %}
+    <li><a href="/lessons/{{ item.lesson_id }}">{{ item.lesson_date.strftime("%d.%m") }} {{ item.start_time }} {{ item.subject }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endblock %}
