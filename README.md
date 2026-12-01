@@ -2,9 +2,7 @@
 
 Сайт и REST API к боту расписания группы БПИ2610. Пары, история изменений и личные пометки лежат в PostgreSQL. Бот в соседней папке `mtuci-pi-schedule` остаётся тем же и, если заданы адрес и ключ, берёт пометки отсюда.
 
-![CI](https://github.com/spaceseenon/mtuci-schedule-api/actions/workflows/ci.yml/badge.svg)
-
-Если логин на GitHub другой, замените `spaceseenon` в адресе бейджа.
+![CI](https://github.com/Neteger/MTUCI-first-project-BPI2610/actions/workflows/ci.yml/badge.svg)
 
 ## Хранилище и модель данных
 
